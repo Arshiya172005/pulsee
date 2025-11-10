@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pulse — Cricket News</title>
+
+<style>
+:root {
+  --teal: #3AAFA9;
+  --teal-dark: #2B7A78;
+  --graphite: #17252A;
+  --white: #ffffff;
+  --glass-bg: rgba(255,255,255,0.15);
+  --border: rgba(255,255,255,0.28);
+}
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+/* BACKGROUND */
+body {
+  background: linear-gradient(135deg, #DEF2F1, #BFE6E3);
+  color: var(--graphite);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* FLOATING GLOWS */
+.bg-glow {
+  position: fixed;
+  width: 380px;
+  height: 380px;
+  filter: blur(145px);
+  opacity: 0.55;
+  animation: float 8s ease-in-out infinite alternate;
+  z-index: 0;
+}
+.g1 { background: #3AAFA9; top: -70px; left: -90px; }
+.g2 { background: #2B7A78; bottom: -80px; right: -60px; animation-delay: 2s; }
+@keyframes float { to { transform: translateY(40px); } }
+
+/* HEADER */
+header {
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(14px);
+  color: var(--graphite);
+  text-align: center;
+  padding: 20px;
+  font-size: 1.8rem;
+  font-weight: 700;
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+  z-index: 10;
+  position: sticky;
+  top: 0;
+  animation: fadeDown 0.9s ease;
+}
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-25px);}
+  to { opacity: 1; transform: translateY(0);}
+}
+
+/* FEED */
+.feed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 40px auto;
+  max-width: 1100px;
+  z-index: 10;
+}
+
+/* POST SECTIONS */
+.post-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  width: 100%;
+  margin-bottom: 30px;
+  animation: fadeUp 1.2s ease;
+  opacity: 0;
+  transform: translateY(30px);
+  animation-fill-mode: forwards;
+}
+.post-section:nth-child(odd) { animation-delay: 0.3s; }
+.post-section:nth-child(even) { animation-delay: 0.6s; }
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* POST CARD */
+.post {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(160%);
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+  transition: all 0.4s ease;
+}
+.post:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 14px 45px rgba(43,122,120,0.35);
+}
+
+/* IMAGES */
+.post img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  transition: transform 0.4s ease, filter 0.3s ease;
+}
+.post:hover img {
+  transform: scale(1.07);
+  filter: brightness(1.05);
+}
+
+/* CAPTION */
+.caption {
+  padding: 16px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--graphite);
+  background: rgba(255,255,255,0.3);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(0,0,0,0.05);
+}
+
+/* ACTIONS */
+.actions {
+  display: flex;
+  justify-content: space-around;
+  padding: 12px;
+  border-top: 1px solid rgba(0,0,0,0.08);
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+}
+.actions i {
+  font-size: 20px;
+  cursor: pointer;
+  transition: transform 0.3s, color 0.3s;
+}
+.actions .like { color: #E63946; }
+.actions .comment { color: var(--teal-dark); }
+.actions .share { color: var(--graphite); }
+.actions i:hover {
+  transform: scale(1.3);
+  color: var(--teal);
+}
+
+/* FOOTER */
+footer {
+  width: 100%;
+  text-align: center;
+  padding: 30px 0;
+  background: rgba(255,255,255,0.7);
+  border-top: 1px solid rgba(0,0,0,0.1);
+  color: var(--graphite);
+  font-size: 0.95rem;
+  backdrop-filter: blur(12px);
+  margin-top: 40px;
+}
+footer .footer-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  padding: 0 10px;
+}
+footer h4 {
+  margin-bottom: 8px;
+  color: var(--graphite);
+  border-bottom: 2px solid var(--teal);
+  display: inline-block;
+  padding-bottom: 4px;
+}
+footer p, footer a {
+  color: rgba(0,0,0,0.65);
+  text-decoration: none;
+  font-size: 13px;
+}
+footer a:hover {
+  color: var(--teal);
+}
+.footer-bottom {
+  grid-column: span 4;
+  text-align: center;
+  margin-top: 20px;
+  font-size: 12px;
+  color: rgba(0,0,0,0.65);
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .post-section { grid-template-columns: 1fr; }
+  footer .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- Floating Background Glows -->
+<div class="bg-glow g1"></div>
+<div class="bg-glow g2"></div>
+
+<header>Pulse — Cricket News</header>
+
+<main class="feed">
+
+  <!-- SECTION 1 -->
+  <div class="post-section">
+    <div class="post">
+      <img src="https://www.thestatesman.com/wp-content/uploads/2022/10/FfwNFGSX0AEwgL6-1-1024x683.jpg" alt="India vs Pakistan">
+      <div class="caption">🏏 India secures thrilling victory in the final over against Pakistan in a high-voltage T20 clash.</div>
+      <div class="actions">
+        <i class="fas fa-heart like"></i>
+        <i class="fas fa-comment comment"></i>
+        <i class="fas fa-share share"></i>
+      </div>
+    </div>
+    <div class="post">
+      <img src="https://images.indianexpress.com/2025/03/New-Project-2025-03-04T193727.937.jpg?w=389" alt="Virat Kohli">
+      <div class="caption">💯 Virat Kohli shines with a stunning century, leading India to a record-breaking run chase.</div>
+      <div class="actions">
+        <i class="fas fa-heart like"></i>
+        <i class="fas fa-comment comment"></i>
+        <i class="fas fa-share share"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="post-section">
+    <div class="post">
+      <img src="https://akm-img-a-in.tosshub.com/indiatoday/images/breaking_news/202411/australia-vs-pakistan-082117211-1x1.jpg?VersionId=rz8drh8LXk6PTeU8U9NZx4SFO_4fHXEQ" alt="Australia Dominates">
+      <div class="caption">🔥 Australia dominates the series with a 3-0 sweep, showcasing their world-class bowling attack.</div>
+      <div class="actions">
+        <i class="fas fa-heart like"></i>
+        <i class="fas fa-comment comment"></i>
+        <i class="fas fa-share share"></i>
+      </div>
+    </div>
+    <div class="post">
+      <img src="https://images.firstpost.com/uploads/2024/10/Harry-Brook2-2024-10-28c6b890a74298f9e95a09fc4f531cc9-1200x675.jpg" alt="England ODI">
+      <div class="caption">🏹 England’s explosive batting lineup rewrote the record books in a blistering ODI performance.</div>
+      <div class="actions">
+        <i class="fas fa-heart like"></i>
+        <i class="fas fa-comment comment"></i>
+        <i class="fas fa-share share"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="post-section">
+    <div class="post">
+      <img src="https://c.ndtvimg.com/2023-10/a4a4aoig_babar-azam-afp_625x300_16_October_23.jpg" alt="Babar Azam">
+      <div class="caption">💫 Babar Azam anchors Pakistan’s chase with calm composure under pressure.</div>
+      <div class="actions">
+        <i class="fas fa-heart like"></i>
+        <i class="fas fa-comment comment"></i>
+        <i class="fas fa-share share"></i>
+      </div>
+    </div>
+    <div class="post">
+      <img src="https://i.guim.co.uk/img/media/ee4737c6e0ba072a1b601f5929e433ba3d63a073/0_275_8256_4954/master/8256.jpg" alt="West Indies">
+      <div class="caption">🏆 West Indies stun the cricketing world with a last-ball six, keeping their campaign alive!</div>
+      <div class="actions">
+        <i class="fas fa-heart like"></i>
+        <i class="fas fa-comment comment"></i>
+        <i class="fas fa-share share"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="post-section">
+    <div class="post">
+      <img src="https://c.ndtvimg.com/2023-09/ofe271dg_matheesha-pathirana-afp_625x300_11_September_23.jpg" alt="Sri Lanka Bowling">
+      <div class="caption">🎯 Sri Lanka showcase a clinical bowling display, restricting the opposition below 200 runs.</div>
+      <div class="actions">
+        <i class="fas fa-heart like"></i>
+        <i class="fas fa-comment comment"></i>
+        <i class="fas fa-share share"></i>
+      </div>
+    </div>
+    <div class="post">
+      <img src="https://cric-mate.com/images/common/bangladesh-emerging-triumphs-over-south-africa-emerging-in-series-opener-thumbnail123-68221f84dbda7.webp" alt="Bangladesh Victory">
+      <div class="caption">💪 Bangladesh pulled off a historic victory against South Africa, leaving fans in awe of their fightback.</div>
+      <div class="actions">
+        <i class="fas fa-heart like"></i>
+        <i class="fas fa-comment comment"></i>
+        <i class="fas fa-share share"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="post-section">
+    <div class="post">
+      <img src="https://resize.indiatvnews.com/en/resize/newbucket/355_-/2019/06/kw-1561868103.jpg" alt="Kane Williamson">
+      <div class="caption">⏱️ Kane Williamson guides his side to victory with elegance and patience at the crease.</div>
+      <div class="actions">
+        <i class="fas fa-heart like"></i>
+        <i class="fas fa-comment comment"></i>
+        <i class="fas fa-share share"></i>
+      </div>
+    </div>
+    <div class="post">
+      <img src="https://imgk.timesnownews.com/story/1563133234-AP_19195692077090.jpg" alt="World Cup Final">
+      <div class="caption">🏅 England lift the ICC World Cup after a breathtaking super over final at Lord’s — one of the greatest matches ever played.</div>
+      <div class="actions">
+        <i class="fas fa-heart like"></i>
+        <i class="fas fa-comment comment"></i>
+        <i class="fas fa-share share"></i>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>Contact</h4>
+      <p>Pulse Media</p>
+      <p>123 News Street, Delhi, IN</p>
+      <p>Email: pulsemedia@gmail.com</p>
+      <p>Phone: +91 98765 43210</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <p><a href="#">Request Info</a></p>
+      <p><a href="#">About</a></p>
+      <p><a href="#">Events</a></p>
+      <p><a href="#">Cuisines</a></p>
+    </div>
+    <div>
+      <h4>Follow Us</h4>
+      <p><i class="fab fa-facebook"></i></p>
+      <p><i class="fab fa-instagram"></i></p>
+      <p><i class="fab fa-twitter"></i></p>
+    </div>
+    <div>
+      <h4>About Us</h4>
+      <p>Pulse is a vibrant social media newsfeed that delivers real-time updates, collaborative posts, and mood-adaptive content, making connections more engaging and personal than ever.</p>
+    </div>
+    <div class="footer-bottom">
+      © 2025 Pulse | All Rights Reserved
+    </div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll(".like").forEach(likeBtn => {
+  likeBtn.addEventListener("click", () => {
+    likeBtn.classList.toggle("active");
+    likeBtn.style.color = likeBtn.classList.contains("active") ? "red" : "#E63946";
+  });
+});
+
+document.querySelectorAll(".comment").forEach(commentBtn => {
+  commentBtn.addEventListener("click", () => {
+    alert("Comment feature coming soon!");
+  });
+});
+
+document.querySelectorAll(".share").forEach(shareBtn => {
+  shareBtn.addEventListener("click", () => {
+    alert("Share feature coming soon!");
+  });
+});
+</script>
+
+</body>
+</html>
